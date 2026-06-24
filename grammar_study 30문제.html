@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영어 문법 특강 | 분사구문 & 당위성 동사</title>
+<style>
+:root{
+  --bg:#f8f7f4;--surface:#ffffff;--surface2:#f2f1ee;--border:#e2e0db;--border2:#ccc9c2;
+  --text:#1a1a18;--text2:#5a5955;--text3:#8a8884;
+  --blue:#1a5fa8;--blue-bg:#e8f0fa;--teal:#0d7a5a;--teal-bg:#e0f5ec;
+  --amber:#7a4f0a;--amber-bg:#fdf0d8;--coral:#8a3518;--coral-bg:#faeae4;
+  --green-bg:#e8f3dc;--green:#2d5f0f;--red-bg:#fceaea;--red:#8a1f1f;
+  --radius:12px;--radius-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:16px;line-height:1.6}
+.header{background:var(--text);color:#fff;padding:1.25rem 1.5rem;position:sticky;top:0;z-index:100}
+.header-inner{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.tab-row{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:56px;z-index:99}
+.tab-inner{max-width:720px;margin:0 auto;display:flex}
+.tab-btn{flex:1;padding:14px 8px;border:none;background:none;cursor:pointer;font-size:14px;font-weight:500;color:var(--text3);border-bottom:2.5px solid transparent;transition:all .2s}
+.tab-btn.active{color:var(--text);border-bottom-color:var(--text)}
+.main{max-width:720px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.page{display:none}.page.active{display:block}
+.unit-row{display:flex;gap:8px;margin-bottom:1.25rem;flex-wrap:wrap}
+.unit-pill{padding:6px 16px;border:1.5px solid var(--border2);border-radius:20px;cursor:pointer;font-size:13px;font-weight:500;color:var(--text2);background:var(--surface);transition:all .2s}
+.unit-pill.on{background:var(--text);color:#fff;border-color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem}
+.card-title{font-size:15px;font-weight:600;margin-bottom:.9rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;letter-spacing:.03em}
+.b-blue{background:var(--blue-bg);color:var(--blue)}.b-teal{background:var(--teal-bg);color:var(--teal)}
+.b-amber{background:var(--amber-bg);color:var(--amber)}.b-coral{background:var(--coral-bg);color:var(--coral)}
+.rtable{width:100%;border-collapse:collapse;font-size:13px;margin-top:.5rem}
+.rtable th{background:var(--surface2);font-weight:600;text-align:left;padding:8px 10px;border:1px solid var(--border)}
+.rtable td{padding:7px 10px;border:1px solid var(--border);vertical-align:top;line-height:1.6}
+.ex{background:var(--surface2);border-left:3px solid var(--blue);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:.7rem 1rem;margin:.5rem 0;font-size:14px;line-height:1.8}
+.ex em{font-style:normal;font-weight:600;color:var(--blue)}.ex .ko{font-size:12px;color:var(--text2);margin-top:2px}
+.ex-coral{border-left-color:var(--coral)}.ex-teal{border-left-color:var(--teal)}
+.step{display:flex;gap:10px;align-items:flex-start;margin:.45rem 0;font-size:14px;line-height:1.65}
+.snum{background:var(--blue-bg);color:var(--blue);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px}
+.warn{background:#fffaeb;border:1px solid #f0d080;border-radius:var(--radius-sm);padding:.8rem 1rem;font-size:13px;line-height:1.8;margin-top:.5rem}
+.warn strong{color:#7a5500}.ok{color:var(--green);font-weight:600}.no{color:var(--red);text-decoration:line-through}
+.quiz-header{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem}
+.score-big{font-size:26px;font-weight:700}.score-lbl{font-size:12px;color:var(--text3);margin-top:1px}
+.prog-wrap{flex:1}.prog-track{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;margin-top:4px}
+.prog-fill{height:100%;background:var(--teal);border-radius:3px;transition:width .4s}
+.prog-txt{font-size:12px;color:var(--text3)}
+.section-divider{font-size:13px;font-weight:600;color:var(--text3);letter-spacing:.06em;padding:.5rem 0;margin:.5rem 0;border-bottom:1px solid var(--border);text-transform:uppercase}
+.qcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:.85rem}
+.qmeta{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.04em;margin-bottom:.55rem;display:flex;gap:8px}
+.qtag{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.qtag.blue{background:var(--blue-bg);color:var(--blue)}.qtag.coral{background:var(--coral-bg);color:var(--coral)}
+.qtext{font-size:14px;line-height:1.85;margin-bottom:.9rem;white-space:pre-line}
+.qhint{font-size:12px;color:var(--text3);margin-bottom:.7rem;font-style:italic}
+.choices{display:flex;flex-direction:column;gap:7px}
+.cbtn{text-align:left;padding:10px 14px;border:1px solid var(--border2);border-radius:var(--radius-sm);cursor:pointer;font-size:13px;background:var(--surface);color:var(--text);transition:all .15s;line-height:1.55}
+.cbtn:hover:not(:disabled){background:var(--surface2)}
+.cbtn.correct{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.cbtn.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.fill-wrap{display:flex;gap:8px;flex-wrap:wrap}
+.finput{flex:1;min-width:200px;padding:9px 13px;border:1px solid var(--border2);border-radius:var(--radius-sm);font-size:13px;background:var(--surface);color:var(--text)}
+.finput:focus{outline:none;border-color:var(--blue)}
+.finput.correct{border-color:var(--green);background:var(--green-bg)}
+.finput.wrong{border-color:var(--red);background:var(--red-bg)}
+.chk-btn{padding:9px 18px;border:1px solid var(--border2);border-radius:var(--radius-sm);cursor:pointer;font-size:13px;font-weight:500;background:var(--surface);color:var(--text);white-space:nowrap}
+.chk-btn:hover{background:var(--surface2)}
+.fb{margin-top:.65rem;font-size:13px;padding:9px 13px;border-radius:var(--radius-sm);line-height:1.6;display:none}
+.fb.ok{background:var(--green-bg);color:var(--green)}.fb.err{background:var(--red-bg);color:var(--red)}
+.reset-btn{display:block;margin:1rem auto 0;padding:10px 28px;border:1px solid var(--border2);border-radius:var(--radius-sm);cursor:pointer;font-size:14px;font-weight:500;background:var(--surface);color:var(--text)}
+.reset-btn:hover{background:var(--surface2)}
+.footer{text-align:center;font-size:12px;color:var(--text3);padding:2rem 1rem;border-top:1px solid var(--border);margin-top:2rem}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <div style="color:#fff;font-size:15px;font-weight:500">📚 영어 문법 특강</div>
+      <div style="font-size:12px;opacity:.55;margin-top:2px">분사구문 · 당위성 동사</div>
+    </div>
+    <div style="font-size:12px;opacity:.5">기말고사 대비</div>
+  </div>
+</div>
+
+<div class="tab-row">
+  <div class="tab-inner">
+    <button class="tab-btn active" onclick="switchTab('concept',this)">📖 개념 정리</button>
+    <button class="tab-btn" onclick="switchTab('quiz',this)">✏️ 연습 문제 (30문)</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- CONCEPT -->
+<div id="page-concept" class="page active">
+  <div class="unit-row">
+    <button class="unit-pill on" id="pill-p" onclick="toggleUnit('p',this)">분사구문</button>
+    <button class="unit-pill on" id="pill-m" onclick="toggleUnit('m',this)">당위성 동사</button>
+  </div>
+
+  <div id="unit-p">
+    <div class="card">
+      <div class="card-title"><span class="badge b-blue">STEP 1</span> 분사(Participle)란?</div>
+      <p style="font-size:14px;color:var(--text2);margin-bottom:.75rem">동사의 모양을 바꾸어 <strong>형용사처럼</strong> 쓰이는 것.</p>
+      <table class="rtable">
+        <tr><th>종류</th><th>형태</th><th>의미</th><th>예문</th></tr>
+        <tr><td><strong>현재분사</strong> Ving</td><td>동사원형 + -ing</td><td>능동(~하는)<br>진행(~하고 있는)</td><td>the <em style="color:var(--blue);font-weight:600">barking</em> dog<br><span style="font-size:12px;color:var(--text2)">짖고 있는 개</span></td></tr>
+        <tr><td><strong>과거분사</strong> p.p.</td><td>pp형태 (대개 -ed)</td><td>수동(~된)<br>완료(~해 버린)</td><td>the <em style="color:var(--teal);font-weight:600">broken</em> chair<br><span style="font-size:12px;color:var(--text2)">부서진 의자</span></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge b-blue">STEP 2</span> 분사구문 만드는 법 (3단계)</div>
+      <div class="ex"><em>Because she felt tired, she went to bed early.</em></div>
+      <div style="margin:.75rem 0">
+        <div class="step"><div class="snum">1</div><div><strong>접속사 생략</strong>: Because 삭제</div></div>
+        <div class="step"><div class="snum">2</div><div><strong>주어가 같으면</strong> 접속절 주어 생략 (다르면 생략 X)</div></div>
+        <div class="step"><div class="snum">3</div><div><strong>동사 → 분사 변형</strong>: felt → <em style="color:var(--blue)">Feeling</em></div></div>
+      </div>
+      <div class="ex ex-teal">결과: <em style="color:var(--teal)">Feeling tired, she went to bed early.</em></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge b-amber">응용 ①</span> 부정 분사구문</div>
+      <p style="font-size:14px;color:var(--text2);margin-bottom:.5rem"><strong>Not</strong>을 분사 바로 앞에 붙인다.</p>
+      <div class="ex"><em>Not knowing what to do, I stood still.</em><div class="ko">무엇을 해야 할지 몰랐기 때문에, 나는 가만히 서 있었다.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge b-amber">응용 ②</span> 수동태 분사구문</div>
+      <p style="font-size:14px;color:var(--text2);margin-bottom:.5rem">접속절이 <strong>수동태(be+p.p.)</strong>일 때 → Being 생략 가능 → <strong>p.p.만 남음</strong></p>
+      <div class="ex"><em>As the rock is seen</em> from a distance → <em>(Being) seen</em> from a distance<div class="ko">멀리서 보면, 그 바위는 사람 얼굴처럼 보인다.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge b-teal">역방향</span> 분사구문 → 원래 문장</div>
+      <table class="rtable">
+        <tr><th>분사구문</th><th>복원</th></tr>
+        <tr><td>Hearing the news, she smiled.</td><td>When[After] she heard the news, she smiled.</td></tr>
+        <tr><td>Not having enough money, I couldn't buy it.</td><td>As[Because] I didn't have enough money, I couldn't buy it.</td></tr>
+        <tr><td>Left alone in the room, the baby cried.</td><td>When the baby was left alone in the room, it cried.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div id="unit-m">
+    <div class="card">
+      <div class="card-title"><span class="badge b-coral">당위성 동사</span> 핵심 구조</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:.75rem">S1이 S2의 행동을 <strong>주장·제안·요구·명령</strong>할 때 사용</p>
+      <div class="ex ex-coral"><strong>S1</strong> + <em style="color:var(--coral)">당위성 동사</em> + (that) + <strong>S2</strong> + <em style="color:var(--coral)">(should) + 동사원형</em></div>
+      <p style="font-size:12px;color:var(--text3);margin-top:.6rem">※ should는 생략 가능 → S2 다음에 <strong style="color:var(--coral)">동사원형만</strong> 남음</p>
+      <div class="ex ex-coral" style="margin-top:.75rem">The doctor <em style="color:var(--coral)">recommended</em> that he <em style="color:var(--coral)">eat</em> more vegetables.<div class="ko">의사는 그가 채소를 더 많이 먹도록 권고했다.</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge b-coral">당위성 동사</span> 종류 암기표</div>
+      <table class="rtable">
+        <tr><th>의미</th><th>동사</th></tr>
+        <tr><td><strong>주장</strong></td><td>insist</td></tr>
+        <tr><td><strong>제안</strong></td><td>suggest, propose, recommend</td></tr>
+        <tr><td><strong>요구</strong></td><td>ask, demand, require, request</td></tr>
+        <tr><td><strong>명령</strong></td><td>order, command</td></tr>
+      </table>
+      <div style="margin-top:1rem">
+        <div style="font-size:13px;font-weight:600;margin-bottom:.5rem">형용사형 당위성 표현 <span style="font-weight:400;color:var(--text3);font-size:12px">It is (형용사) that S + 동사원형</span></div>
+        <table class="rtable">
+          <tr><th>의미</th><th>형용사</th></tr>
+          <tr><td>필수/중요</td><td>necessary, important, vital, crucial, imperative</td></tr>
+          <tr><td>당연/바람직</td><td>natural, proper, desirable, right</td></tr>
+          <tr><td>의무</td><td>mandatory, compulsory, urgent</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge b-amber">⚠️ 주의</span> 사실 vs 당위성 구별</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:.75rem">같은 동사라도 <strong>사실 전달</strong>이면 should 없이 <strong>시제/수 일치!</strong></p>
+      <div class="warn">
+        <div class="ok">✅ I suggested that he <u>go</u> to the doctor. <span style="font-weight:400;color:var(--text2)">(당위성)</span></div>
+        <div class="ok">✅ The evidence suggests that he <u>is</u> the killer. <span style="font-weight:400;color:var(--text2)">(사실)</span></div>
+        <div class="no" style="color:var(--red)">❌ The evidence suggests that he be the killer.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge b-coral">예문 모음</span> 헷갈리는 케이스</div>
+      <table class="rtable">
+        <tr><th>문장</th><th>판단</th><th>이유</th></tr>
+        <tr><td>The witness insisted that the accident <strong>took</strong> place last night.</td><td style="color:var(--teal)">사실</td><td>last night = 과거 사실</td></tr>
+        <tr><td>The coach insisted that every player <strong>arrive</strong> by 8 a.m.</td><td style="color:var(--coral)">당위성</td><td>도착해야 한다는 요구</td></tr>
+        <tr><td>Evidence suggests the climate <strong>is changing</strong> faster.</td><td style="color:var(--teal)">사실</td><td>현재 진행 중인 사실</td></tr>
+        <tr><td>I suggest that we <strong>go</strong> to the library.</td><td style="color:var(--coral)">당위성</td><td>제안 → 동사원형</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="page-quiz" class="page">
+  <div class="quiz-header">
+    <div>
+      <div class="score-big" id="qscore">0 / 30</div>
+      <div class="score-lbl">맞힌 문제</div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-txt" id="qprog-txt">아직 안 푼 문제가 있어요</div>
+      <div class="prog-track"><div class="prog-fill" id="qprog" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div id="qlist"></div>
+  <button class="reset-btn" onclick="resetQuiz()">🔄 처음부터 다시 풀기</button>
+</div>
+
+</div>
+<div class="footer">청한영어교습소 · 기말고사 대비 문법 특강</div>
+
+<script>
+const QS=[
+// ===== 분사구문 15문제 =====
+{type:'c',unit:'분사구문',
+ q:'다음 문장을 분사구문으로 올바르게 변환한 것은?\n\n"Because she heard the news, she shed tears of joy."',
+ choices:['Hearing the news, she shed tears of joy.','Having heard the news, she shedded tears of joy.','Heard the news, she shed tears of joy.','To hear the news, she shed tears of joy.'],
+ ans:0,exp:'접속사 생략 → 주어 동일하므로 생략 → heard(능동) → Hearing'},
+
+{type:'c',unit:'분사구문',
+ q:'부정 분사구문으로 올바르게 변환한 것은?\n\n"Because I did not know what to do, I stood still."',
+ choices:['Knowing what to do, I stood still.','Known what to do, I stood still.','Not knowing what to do, I stood still.','Having not known what to do, I stood still.'],
+ ans:2,exp:'부정 분사구문: Not + Ving. "did not know" → "Not knowing"'},
+
+{type:'c',unit:'분사구문',
+ q:'"Left alone in the dark room, the baby began to cry."\n\n이 분사구문의 원래 문장으로 가장 알맞은 것은?',
+ choices:['When the baby left alone in the dark room, the baby began to cry.','As the baby was left alone in the dark room, the baby began to cry.','Because the baby is left alone in the dark room, the baby began to cry.','The baby left alone, began to cry in the dark room.'],
+ ans:1,exp:'p.p.로 시작 → 수동태 분사구문. (Being) left → As the baby was left'},
+
+{type:'c',unit:'분사구문',
+ q:'다음 빈칸에 알맞은 분사구문 형태는?\n\n"_____ what to say, she just smiled at him."',
+ choices:['Know not','Not knowing','Known not','Having not know'],
+ ans:1,exp:'부정 분사구문: Not + Ving. "not know" → Not knowing'},
+
+{type:'c',unit:'분사구문',
+ q:'다음 중 분사구문으로 바르게 전환된 것은?\n\n"After he finished his homework, he went out to play."',
+ choices:['Finishing his homework, he went out to play.','Finished his homework, he went out to play.','Having finished his homework, he went out to play.','To finish his homework, he went out to play.'],
+ ans:2,exp:'"After + 완료 의미"이므로 Having + p.p. 형태(완료 분사구문)가 더 자연스럽다. ①도 가능하지만 ③이 시간 선후 관계를 더 명확히 표현'},
+
+{type:'c',unit:'분사구문',
+ q:'밑줄 친 분사구문의 의미로 가장 알맞은 것은?\n\n"Turning left at the corner, you will find the post office."',
+ choices:['~하는 동안','~하기 때문에','~하면 (조건)','~했을 때'],
+ ans:2,exp:'"Turning left at the corner" = "If you turn left at the corner" → 조건의 의미'},
+
+{type:'c',unit:'분사구문',
+ q:'다음 중 어법상 옳은 문장은?',
+ choices:['Seen from the sky, the city looks like a map.','Seeing from the sky, the city looks like a map.','To see from the sky, the city looks like a map.','Having seen from the sky, the city looks like a map.'],
+ ans:0,exp:'"도시가 보여지는" 것이므로 수동 분사구문 → Seen (= Being seen) from the sky'},
+
+{type:'c',unit:'분사구문',
+ q:'"Because he was sick, he could not come to school."\n\n분사구문으로 전환할 때 알맞은 것은?',
+ choices:['Being sick, he could not come to school.','Sicking, he could not come to school.','Sick, he could not come to school.','Sickened, he could not come to school.'],
+ ans:0,exp:'"Being sick"에서 Being 생략 가능 → "Sick, he could not come to school."도 정답. Being sick도 정답'},
+
+{type:'c',unit:'분사구문',
+ q:'다음 대화를 분사구문을 이용해 한 문장으로 나타낼 때 알맞은 것은?\n\n상황: 그는 노래를 부르면서 설거지를 했다.',
+ choices:['Sung a song, he did the dishes.','Singing a song, he did the dishes.','Having sung a song, he did the dishes.','To sing a song, he did the dishes.'],
+ ans:1,exp:'동시동작(~하면서) → 능동 현재분사 Singing. 주어 "he"가 노래를 부르는 능동'},
+
+{type:'f',unit:'분사구문',
+ q:'"As the rock is seen from a distance, it looks like a human face."\n\n위 문장을 수동태 분사구문으로 바꾸시오. (Being 생략)',
+ hint:'수동태 분사구문: (Being) + p.p. → Being 생략',
+ ans:'Seen from a distance',
+ exp:'수동태 분사구문: Being seen → Being 생략 → Seen from a distance, it looks like a human face.'},
+
+{type:'f',unit:'분사구문',
+ q:'"Because I could not stand the noise, I couldn\'t focus on my textbooks."\n\n위 문장을 분사구문으로 바꾸시오. (can은 생략)',
+ hint:'부정 분사구문: Not + Ving',
+ ans:'Not standing the noise',
+ exp:'"could not stand" → 부정 분사구문: Not standing the noise, I couldn\'t focus on my textbooks.'},
+
+{type:'f',unit:'분사구문',
+ q:'다음 우리말을 분사구문을 이용해 영작하시오.\n\n"그 소식을 듣고, 그녀는 기쁨의 눈물을 흘렸다."\n[hear / the news / she / shed / tears of joy]',
+ hint:'접속사 포함: As she heard the news → 분사구문으로',
+ ans:'Hearing the news, she shed tears of joy.',
+ exp:'"As she heard the news" → 분사구문: Hearing the news, she shed tears of joy.'},
+
+{type:'f',unit:'분사구문',
+ q:'다음 문장의 빈칸을 채우시오.\n\n"Because she did not finish her work, she stayed late."\n→ _____ her work, she stayed late.',
+ hint:'부정 + 완료 분사구문: Not having + p.p.',
+ ans:'Not having finished',
+ exp:'부정 완료 분사구문: Not having finished her work, she stayed late.'},
+
+{type:'f',unit:'분사구문',
+ q:'다음 분사구문 문장을 접속사를 살린 원래 문장으로 바꾸시오.\n\n"Not having enough money, I couldn\'t buy the ticket."',
+ hint:'Because / As + 주어 + 동사 형태로. 부정이므로 didn\'t',
+ ans:"As I didn't have enough money, I couldn't buy the ticket.",
+ exp:'"Not having enough money" = "As[Because] I didn\'t have enough money"'},
+
+{type:'c',unit:'분사구문',
+ q:'다음 두 문장을 분사구문을 이용해 한 문장으로 바르게 나타낸 것은?\n\nA: She was tired from work.\nB: She fell asleep on the sofa.',
+ choices:['Tired from work, she fell asleep on the sofa.','Tiring from work, she fell asleep on the sofa.','Being tired from work, she fall asleep on the sofa.','Having tired from work, she fell asleep on the sofa.'],
+ ans:0,exp:'"Being tired" → Being 생략 → "Tired from work, she fell asleep on the sofa." ①과 ③ 모두 가능하나 ①이 간결'},
+
+// ===== 당위성 동사 15문제 =====
+{type:'c',unit:'당위성 동사',
+ q:'다음 중 어법상 올바른 문장은?\n\n(recommend + that절)',
+ choices:['The doctor recommended that he eats more vegetables.','The doctor recommended that he to eat more vegetables.','The doctor recommended that he eat more vegetables.','The doctor recommended that he eating more vegetables.'],
+ ans:2,exp:'recommend(당위성) + that + S + (should) + 동사원형 → eat ✅'},
+
+{type:'c',unit:'당위성 동사',
+ q:'"The witness insisted that the accident _____ on the crosswalk last night."\n\n(증인은 사고가 어젯밤 횡단보도에서 일어났다고 주장했다.)',
+ choices:['take','takes','took','be taking'],
+ ans:2,exp:'"last night" = 과거 사실 전달 → 시제 일치. insist라도 사실이면 took ✅'},
+
+{type:'c',unit:'당위성 동사',
+ q:'"I suggest that he _____ the report before the meeting starts."\n\n(나는 그가 회의 시작 전에 보고서를 끝내야 한다고 제안한다.)',
+ choices:['finishes','finished','finishing','finish'],
+ ans:3,exp:'제안(suggest) + that + S + 동사원형 → finish ✅'},
+
+{type:'c',unit:'당위성 동사',
+ q:'"Recent evidence suggests that the climate _____ faster than expected."\n\n(최근 증거들은 기후가 예상보다 빠르게 변하고 있음을 암시한다.)',
+ choices:['change','be changing','is changing','changed'],
+ ans:2,exp:'현재 진행 중인 사실 암시 → 시제 일치 → is changing ✅'},
+
+{type:'c',unit:'당위성 동사',
+ q:'다음 중 어법상 틀린 문장은?',
+ choices:['The committee demanded that new rules be introduced immediately.','It is essential that she be here on time.','The coach insisted that every player arrives at 8 a.m.','I recommend that you take a break.'],
+ ans:2,exp:'"도착해야 한다"는 당위성 → arrive(동사원형). arrived ❌, arrives ❌'},
+
+{type:'c',unit:'당위성 동사',
+ q:'"It is _____ that every student submit the assignment by Friday."',
+ choices:['necessary','necessarily','necessity','necessitate'],
+ ans:0,exp:'It is + 형용사 + that + S + 동사원형 형태. necessary(형용사)가 올바름 ✅'},
+
+{type:'c',unit:'당위성 동사',
+ q:'괄호 안에서 문맥에 맞는 것을 고르시오.\n\n"The victim insisted that the suspect (be / was) at the scene at the time of the crime."\n(피해자는 범행 당시 용의자가 현장에 있었다고 주장했다.)',
+ choices:['be','was','is','were'],
+ ans:1,exp:'현장에 있었다는 과거 사실 전달 → 시제 일치: was ✅'},
+
+{type:'c',unit:'당위성 동사',
+ q:'"The law _____ that every driver have a valid license."\n\n(법은 모든 운전자가 유효한 면허증을 소지할 것을 규정한다.)',
+ choices:['require','requires','required','requiring'],
+ ans:1,exp:'주어 "The law"가 3인칭 단수, 현재시제 → requires. that절은 당위성 → have(동사원형) ✅'},
+
+{type:'c',unit:'당위성 동사',
+ q:'다음 중 어법상 올바른 것은?',
+ choices:['It is important that he studies harder.','It is important that he study harder.','It is important that he to study harder.','It is important that he studying harder.'],
+ ans:1,exp:'It is important that + S + (should) + 동사원형 → study ✅'},
+
+{type:'f',unit:'당위성 동사',
+ q:'다음 우리말을 영작하시오.\n"의사는 그가 당분간 무거운 물건을 들지 말 것을 권고했다."\n\n[advise / he / not / heavy objects / for a while / lift]',
+ hint:'should 생략, 부정 당위성: not + 동사원형',
+ ans:'The doctor advised that he not lift heavy objects for a while.',
+ exp:'advise(당위성) + that + S + not + 동사원형. ✅ ...that he not lift heavy objects for a while.'},
+
+{type:'f',unit:'당위성 동사',
+ q:'다음 문장에서 어법상 틀린 부분을 찾아 올바른 형태로 고치시오.\n\n"The report suggests that the new strategy be very effective last month."',
+ hint:'last month = 과거. 사실인가? 당위성인가?',
+ ans:'was',
+ exp:'"last month" = 과거 사실 → 시제 일치 필요. be → was ✅'},
+
+{type:'f',unit:'당위성 동사',
+ q:'다음을 영작하시오.\n"위원회는 새로운 안전 규정이 즉시 도입되어야 한다고 요구했다."\n\n[the committee / demand / that / new safety regulations / introduce / immediately]',
+ hint:'도입되어야(수동) → be introduced. 당위성: (should) be introduced',
+ ans:'The committee demanded that new safety regulations be introduced immediately.',
+ exp:'demand(당위성) + that + S + (should) + be p.p. → be introduced immediately ✅'},
+
+{type:'f',unit:'당위성 동사',
+ q:'다음 대화를 읽고 에이미의 제안 내용을 한 문장으로 쓰시오.\n\nTom: I don\'t know how to improve my English.\nAmy: Why don\'t you join an English conversation club?\n\n[suggest / Tom / join / an English conversation club] (Amy의 제안, 과거시제)',
+ hint:'suggest + that + Tom + 동사원형 (should 생략)',
+ ans:'Amy suggested that Tom join an English conversation club.',
+ exp:'suggest(당위성) + that + S + 동사원형 → join ✅'},
+
+{type:'f',unit:'당위성 동사',
+ q:'다음 조건에 맞게 영작하시오.\n\n"이 연구는 더 많은 임상 시험이 실시되어야 한다고 제안한다."\n[suggest / more clinical trials / conduct] (수동태, should 생략 불가)',
+ hint:'suggest(사실 아닌 당위성) → that + S + should + be p.p.',
+ ans:'The study suggests that more clinical trials should be conducted.',
+ exp:'suggest + that + S + should + be conducted (수동). should 명시 ✅'},
+
+{type:'c',unit:'당위성 동사',
+ q:'다음 빈칸에 공통으로 들어갈 말로 알맞은 것은?\n\nA: My parents asked that my sister _____ home by 9.\nB: She insisted that he _____ innocent.',
+ choices:['be / is','be / be','is / was','be / was'],
+ ans:3,exp:'A: ask(당위성) → be(동사원형) ✅  B: innocent하다는 사실 주장 → was(시제일치) ✅'},
+];
+
+let answered={};
+
+function switchTab(name,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  if(name==='quiz'&&!document.getElementById('qlist').children.length)renderQuiz();
+}
+
+function toggleUnit(id,btn){
+  btn.classList.toggle('on');
+  document.getElementById('unit-'+id).style.display=btn.classList.contains('on')?'block':'none';
+}
+
+function renderQuiz(){
+  const list=document.getElementById('qlist');
+  let html='<div class="section-divider">📘 분사구문 (Q1–Q15)</div>';
+  QS.forEach((q,i)=>{
+    if(i===15)html+='<div class="section-divider" style="margin-top:1.5rem">📗 당위성 동사 (Q16–Q30)</div>';
+    const tag=q.unit==='분사구문'?'blue':'coral';
+    if(q.type==='c'){
+      html+=`<div class="qcard" id="qc${i}">
+        <div class="qmeta"><span class="qtag ${tag}">${q.unit}</span> Q${i+1}</div>
+        <div class="qtext">${q.q}</div>
+        <div class="choices">${q.choices.map((c,j)=>`<button class="cbtn" onclick="checkC(${i},${j})">${c}</button>`).join('')}</div>
+        <div class="fb" id="fb${i}"></div>
+      </div>`;
+    }else{
+      html+=`<div class="qcard" id="qc${i}">
+        <div class="qmeta"><span class="qtag ${tag}">${q.unit}</span> Q${i+1} · 서술형</div>
+        <div class="qtext">${q.q}</div>
+        ${q.hint?`<div class="qhint">💡 힌트: ${q.hint}</div>`:''}
+        <div class="fill-wrap">
+          <input class="finput" id="fi${i}" placeholder="답을 입력하세요..." onkeydown="if(event.key==='Enter')checkF(${i})">
+          <button class="chk-btn" onclick="checkF(${i})">확인</button>
+        </div>
+        <div class="fb" id="fb${i}"></div>
+      </div>`;
+    }
+  });
+  list.innerHTML=html;
+  updateScore();
+}
+
+function checkC(qi,chosen){
+  if(answered[qi]!==undefined)return;
+  const correct=chosen===QS[qi].ans;
+  answered[qi]=correct;
+  document.getElementById('qc'+qi).querySelectorAll('.cbtn').forEach((b,j)=>{
+    b.disabled=true;
+    if(j===QS[qi].ans)b.classList.add('correct');
+    else if(j===chosen)b.classList.add('wrong');
+  });
+  showFb(qi,correct);updateScore();
+}
+
+function checkF(qi){
+  if(answered[qi]!==undefined)return;
+  const inp=document.getElementById('fi'+qi);
+  const val=inp.value.trim();
+  if(!val)return;
+  const norm=s=>s.toLowerCase().replace(/[.,!?'"]/g,'').replace(/\s+/g,' ').trim();
+  const correct=norm(val)===norm(QS[qi].ans);
+  answered[qi]=correct;
+  inp.disabled=true;
+  inp.classList.add(correct?'correct':'wrong');
+  showFb(qi,correct);updateScore();
+}
+
+function showFb(qi,correct){
+  const fb=document.getElementById('fb'+qi);
+  fb.style.display='block';
+  fb.className='fb '+(correct?'ok':'err');
+  fb.innerHTML=(correct?'✅ 정답! ':'❌ 오답. 정답: <strong>'+QS[qi].ans+'</strong><br>')+QS[qi].exp;
+}
+
+function updateScore(){
+  const correct=Object.values(answered).filter(Boolean).length;
+  const done=Object.keys(answered).length;
+  document.getElementById('qscore').textContent=correct+' / 30';
+  document.getElementById('qprog').style.width=Math.round(correct/30*100)+'%';
+  document.getElementById('qprog-txt').textContent=done===30?'모든 문제 완료! 🎉':done+'문제 풀었어요';
+}
+
+function resetQuiz(){
+  answered={};
+  document.getElementById('qlist').innerHTML='';
+  renderQuiz();
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
